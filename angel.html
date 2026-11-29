@@ -697,6 +697,8 @@
   let crownPress = null;
   let crownTaps = 0;
   let crownLastTap = 0;
+  let crownTouchAt = -Infinity;
+  let crownFeedbackTimer = 0;
   let playedSeconds = 0;
   let messageShown = false;
   let heartFireworksAt = Infinity;
@@ -1309,8 +1311,14 @@
     crownPoint = !messageShown && mode === 0 && treeWeight > .98 && t > morphEnd + .65
       ? [heartX, heartY] : null;
     const shine = treeWeight * smooth((t - morphEnd) / 1.1) * (.88 + .12 * Math.sin(t * 2.4));
-    const heartSize = size * .045;
+    const touchAge = (performance.now() - crownTouchAt) / 1000;
+    const touchPulse = Math.max(0, 1 - touchAge / .38) ** 2 * treeWeight;
+    const heartSize = size * .045 * (1 + (motion.matches ? 0 : .07 * touchPulse));
     glow(changingColors ? primaryGlow : whiteGlow, heartX, heartY, size * .22, shine * .45);
+    if (touchPulse > 0) {
+      glow(changingColors ? accentGlow : pinkGlow, heartX, heartY,
+        heartSize * (2.6 + touchAge), touchPulse * .76);
+    }
     ctx.save();
     ctx.translate(heartX, heartY);
     ctx.save();
@@ -1418,7 +1426,16 @@
       crownTaps = 0;
     }
     crownLastTap = event.timeStamp;
-    if (++crownTaps === CROWN_TAPS_REQUIRED) revealConfession();
+    crownTouchAt = performance.now();
+    if (++crownTaps === CROWN_TAPS_REQUIRED) {
+      revealConfession();
+    } else if (!playing) {
+      paint(elapsed);
+      clearTimeout(crownFeedbackTimer);
+      crownFeedbackTimer = setTimeout(() => {
+        if (!playing) paint(elapsed);
+      }, 400);
+    }
   }, true);
   document.addEventListener('visibilitychange', () => {
     previous = null;
@@ -1472,6 +1489,8 @@
   toggle.onclick = () => setPlaying(!playing);
   replay.onclick = () => {
     elapsed = 0;
+    crownTouchAt = -Infinity;
+    clearTimeout(crownFeedbackTimer);
     playedSeconds = 0;
     cancelColorTap();
     theme = nextTheme = 0;
