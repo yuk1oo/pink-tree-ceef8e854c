@@ -1316,11 +1316,11 @@
   const giftOpenAt = [-Infinity, -Infinity, -Infinity];
   const giftOpened = [false, false, false];
 
-  function starPosition(idx) {
+  function starPosition(idx, centerX) {
     const spacing = Math.min(54, width * .105);
     const arcY = [6, -2, -2, 6];
     const baseY = Math.max(20, Math.min(32, height * .036));
-    return [width * .5 + (idx - 1.5) * spacing, baseY + arcY[idx]];
+    return [centerX + (idx - 1.5) * spacing, baseY + arcY[idx]];
   }
   function discoverStar(idx, fromX, fromY) {
     if (skyStars[idx]) return;
@@ -1350,7 +1350,7 @@
     ctx.fill();
     ctx.restore();
   }
-  function drawSkyStars(t, orbit, glow) {
+  function drawSkyStars(t, orbit, glow, centerX) {
     const reveal = smooth((orbit - .45) / .55);
     if (reveal <= 0) return;
     if (Number.isFinite(finaleAt) && t >= finaleAt && !finaleTriggered) {
@@ -1362,7 +1362,7 @@
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 4; i++) {
-      const [sx, sy] = starPosition(i);
+      const [sx, sy] = starPosition(i, centerX);
       const lit = skyStars[i] && t >= starLitAt[i];
       const litAge = lit ? t - starLitAt[i] : -1;
       const twinkle = .72 + .28 * Math.sin(t * (lit ? 2.6 : 1.3) + i * 1.9) ** 2;
@@ -1382,7 +1382,7 @@
       const p = (t - w.start) / w.duration;
       if (p < 0) continue;
       if (p > 1.15) { starWisps.splice(i, 1); continue; }
-      const [tx, ty] = starPosition(w.idx);
+      const [tx, ty] = starPosition(w.idx, centerX);
       const ctrlX = (w.fromX + tx) * .5 + (w.fromX < tx ? -55 : 55);
       const ctrlY = Math.min(w.fromY, ty) - 48;
       const steps = 14;
@@ -2056,7 +2056,7 @@
       smooth((t - firstFireworksEnd - 1.1) / .63);
     drawBirthday(t, size, rotation, project, treeWeight * birthdayReveal, glow, primaryGlow, accentGlow);
     drawFinaleMeteors(t, glow);
-    drawSkyStars(t, orbit, glow);
+    drawSkyStars(t, orbit, glow, heartX);
 
     // Gentle foreground drifting snow for depth.
     if (orbit > .35) {
