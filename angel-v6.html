@@ -2180,7 +2180,7 @@
   });
 
   function animate(now) {
-    if (now - openingAt < CARD_GATHER_MS) {
+    if (now - openingAt < CARD_GATHER_MS + NAME_HOLD_MS) {
       paint(elapsed);
       frame = requestAnimationFrame(animate);
       return;
@@ -2322,8 +2322,10 @@
   });
 
   // Opening gift box unwrap
-  const CARD_GATHER_MS = 1520;
-  const CARD_HANDOFF_MS = 320;
+  const CARD_DRIFT_MS = 720;
+  const CARD_GATHER_MS = 1860;
+  const CARD_HANDOFF_MS = 360;
+  const NAME_HOLD_MS = 1000;
   let unwrapped = false;
   let openingAt = -Infinity;
   let cardParticles = [];
@@ -2354,16 +2356,20 @@
     return inkStrokes.flatMap(({centerline, glyph}, row) => centerline.map(([x, y], column) => {
       const seed = row * centerline.length + column;
       const samplePoint = points[(seed * 373) % points.length];
+      const moon = Math.hypot(samplePoint.x - .70, (samplePoint.y - .22) * 1.5);
+      const fish = Math.hypot(samplePoint.x - .57, (samplePoint.y - .66) * 1.5);
+      const releaseDelay = 155 * smooth((Math.min(moon, fish) - .1) / .32) + seed % 7 * 8;
       return {
         x: (box.left - scene.left + samplePoint.x * box.width) / scene.width,
         y: (box.top - scene.top + samplePoint.y * box.height) / scene.height,
-        dx: (samplePoint.x - .5) * .45 + Math.sin(seed * 2.4) * .13,
-        dy: (samplePoint.y - .5) * .40 + Math.cos(seed * 2.4) * .09,
+        dx: (samplePoint.x - .5) * .18 + Math.sin(seed * 2.4) * .055,
+        dy: (samplePoint.y - .5) * .16 + Math.cos(seed * 2.4) * .045,
         tx: x + 106 * (glyph - 1) - 50,
         ty: y - 50,
         light: samplePoint.light,
         pink: seed % 9 === 0,
-        delay: seed % 13 * 11
+        releaseDelay,
+        gatherDelay: row / inkStrokes.length * 120 + column / centerline.length * 95
       };
     }));
   }
@@ -2380,15 +2386,19 @@
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const point of cardParticles) {
-      const spread = 1 - (1 - smooth((age - point.delay) / 580)) ** 2;
-      const gather = smooth((age - 490 - point.delay) / (CARD_GATHER_MS - 490 - point.delay));
+      const spread = smooth((age - point.releaseDelay) / 490);
+      const turn = smooth((age - point.releaseDelay - 90) / 800) * .95;
+      const driftX = point.dx * Math.cos(turn) - point.dy * Math.sin(turn);
+      const driftY = point.dx * Math.sin(turn) + point.dy * Math.cos(turn);
+      const gatherStart = CARD_DRIFT_MS + point.gatherDelay;
+      const gather = smooth((age - gatherStart) / (CARD_GATHER_MS - gatherStart));
       const swirl = Math.sin(Math.PI * gather);
-      const x = mix((point.x + point.dx * spread) * width, center + point.tx * unit, gather)
-        - point.dy * width * swirl * .2;
-      const y = mix((point.y + point.dy * spread) * height, inkY + point.ty * unit, gather)
-        + point.dx * height * swirl * .18;
+      const x = mix((point.x + driftX * spread) * width, center + point.tx * unit, gather)
+        - driftY * width * swirl * .18;
+      const y = mix((point.y + driftY * spread) * height, inkY + point.ty * unit, gather)
+        + driftX * height * swirl * .15;
       const dot = mix(1.05 + point.light * 1.55, Math.max(.8, unit * .95), gather);
-      ctx.globalAlpha = smooth((age - point.delay) / 230) * fade * (.38 + point.light * .53);
+      ctx.globalAlpha = smooth((age - point.releaseDelay) / 180) * fade * (.38 + point.light * .53);
       ctx.fillStyle = point.pink ? '#ffc1df' : '#eff5ff';
       ctx.fillRect(x - dot / 2, y - dot / 2, dot, dot);
     }
@@ -2410,7 +2420,7 @@
     const box = introCard.getBoundingClientRect();
     const scene = canvas.getBoundingClientRect();
     cardParticles = makeCardParticles(box, scene);
-    elapsed = splitStart - .55;
+    elapsed = splitStart;
     openingAt = performance.now();
     introCard.disabled = true;
     intro.classList.add('opening');
