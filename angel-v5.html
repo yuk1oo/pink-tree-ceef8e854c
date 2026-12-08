@@ -29,17 +29,15 @@
 #pink-christmas .intro.opening{animation:unwrapFade .8s ease both;pointer-events:none}
 #pink-christmas .intro[hidden]{display:none}
 #pink-christmas .intro-to{position:relative;margin:0;font:13px/1 system-ui,sans-serif;letter-spacing:.55em;text-indent:.55em;color:#f3dbe8;opacity:.85}
-#pink-christmas .intro-gift{position:relative;width:min(50vw,210px);height:min(50vw,210px);min-height:0;padding:0;border:0;border-radius:28px;background:none;animation:giftFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,170,215,.32))}
-#pink-christmas .intro-gift:hover{background:none;filter:drop-shadow(0 0 34px rgba(255,190,225,.5))}
-#pink-christmas .intro-gift svg{display:block;width:100%;height:100%;overflow:visible}
-#pink-christmas .ib-lid{transform-box:fill-box;transform-origin:50% 100%;transition:transform .62s cubic-bezier(.2,.75,.3,1),opacity .62s ease}
-#pink-christmas .intro.opening .ib-lid{transform:translate(22px,-95px) rotate(26deg);opacity:0}
-#pink-christmas .intro.opening .intro-gift{animation-play-state:paused;filter:drop-shadow(0 0 32px rgba(255,224,178,.72))}
+#pink-christmas .intro-card{position:relative;width:min(54vw,214px,38svh);aspect-ratio:5/8;min-height:0;padding:0;border:0;border-radius:12px;background:none;perspective:850px;filter:drop-shadow(0 0 22px rgba(162,192,244,.24))}
+#pink-christmas .intro-card:hover{background:none;filter:drop-shadow(0 0 28px rgba(202,186,244,.36))}
+#pink-christmas .intro-card svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .72s cubic-bezier(.2,.72,.26,1)}
+#pink-christmas .intro.opening .intro-card svg{transform:rotateY(-55deg) rotateZ(-5deg) scale(.94)}
+#pink-christmas .intro.opening .tarot-ink{opacity:0;transition:opacity .38s ease .12s}
 #pink-christmas .intro-burst{position:absolute;left:50%;top:47%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,250,240,.95) 0%,rgba(255,200,228,.5) 35%,rgba(255,200,228,0) 70%);transform:scale(0);opacity:0}
 #pink-christmas .intro.opening .intro-burst{animation:introBurst .65s ease-out forwards}
 #pink-christmas .intro-hint{position:relative;margin:0;font:12px/1 system-ui,sans-serif;letter-spacing:.45em;text-indent:.45em;color:#a9b3c9;animation:hintPulse 2.4s ease-in-out infinite}
 #pink-christmas .intro.opening .intro-hint,#pink-christmas .intro.opening .intro-to{opacity:0;transition:opacity .4s}
-@keyframes giftFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
 @keyframes hintPulse{0%,100%{opacity:.35}50%{opacity:.95}}
 @keyframes unwrapFade{0%{opacity:1}100%{opacity:0}}
 @keyframes introBurst{0%{transform:scale(.2);opacity:0}32%{opacity:.65}100%{transform:scale(2.5);opacity:0}}
@@ -73,7 +71,7 @@
 #pink-christmas .coupon-stub{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:30px 8px 18px;background:var(--stub);font:11px/1.3 system-ui,sans-serif;letter-spacing:.12em}
 #pink-christmas .coupon-stub strong{font:700 15px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.05em}
 #pink-christmas .coupon-note{margin:14px 0 0;text-align:center;font:13px/1.4 system-ui,sans-serif;letter-spacing:.2em;color:#ffe1ef;text-shadow:0 0 12px rgba(255,140,200,.6)}
-@media (prefers-reduced-motion:reduce){#pink-christmas .intro-gift,#pink-christmas .intro-hint{animation:none}#pink-christmas .gift-panel,#pink-christmas .ib-lid{transition:none}}
+@media (prefers-reduced-motion:reduce){#pink-christmas .intro-card,#pink-christmas .intro-hint{animation:none}#pink-christmas .gift-panel,#pink-christmas .intro-card svg{transition:none}}
 #pink-christmas .actions{z-index:3}
 #pink-christmas .actions button{pointer-events:auto;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease,transform .15s ease}
 #pink-christmas .actions button:active:not(:disabled){transform:scale(.96)}
@@ -157,18 +155,36 @@
 
 <div class="intro">
   <span class="intro-burst" aria-hidden="true"></span>
-  <p class="intro-to">给郡郡的圣诞礼物</p>
-  <button class="intro-gift" type="button" aria-label="轻触拆开礼物">
-    <svg viewBox="0 0 200 200" aria-hidden="true">
-      <ellipse cx="100" cy="171" rx="65" ry="6" fill="#070a11" opacity=".55"/>
-      <rect x="42.4" y="98.4" width="115.2" height="68.6" fill="#dcebff" opacity=".07"/>
-      <g class="ib-body"></g>
-      <g class="ib-lid">
-        <rect x="35.2" y="76.8" width="129.6" height="21.6" fill="#ffd8ec" opacity=".08"/>
+  <p class="intro-to">给郡郡</p>
+  <button class="intro-card" type="button" aria-label="翻开双鱼座塔罗牌">
+    <svg viewBox="0 0 200 320" aria-hidden="true">
+      <defs>
+        <radialGradient id="pisces-night">
+          <stop stop-color="#202a41"/><stop offset="1" stop-color="#0a101d"/>
+        </radialGradient>
+        <radialGradient id="pisces-light">
+          <stop stop-color="#fff4ff" stop-opacity=".6"/><stop offset="1" stop-color="#eeb2dd" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="1" y="1" width="198" height="318" rx="12" fill="url(#pisces-night)" stroke="#8190ae" stroke-opacity=".45"/>
+      <g class="tarot-ink">
+        <rect x="10" y="10" width="180" height="300" rx="7" fill="none" stroke="#e0e9fb" stroke-opacity=".58" stroke-linecap="round" stroke-dasharray=".6 3.4"/>
+        <text x="100" y="58" text-anchor="middle" fill="#edf3ff" font-family="Georgia,serif" font-size="27">♓︎</text>
+        <path d="M93 72h14m-14 176h14" fill="none" stroke="#cbd7f0" opacity=".65"/>
+        <g fill="#f4efff" opacity=".65">
+          <path d="M39 97l2 5 5 2-5 2-2 5-2-5-5-2 5-2zm122 112 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          <circle cx="153" cy="100" r="1.2"/><circle cx="46" cy="220" r="1.2"/>
+          <circle cx="48" cy="126" r=".8"/><circle cx="152" cy="194" r=".8"/>
+        </g>
+        <g class="tarot-fish" fill="currentColor" color="#f0f6ff"></g>
+        <g class="tarot-fish" fill="currentColor" color="#f4b7dc" transform="rotate(180 100 160)"></g>
+        <circle cx="117" cy="124" r="19" fill="url(#pisces-light)"/>
+        <circle cx="83" cy="196" r="19" fill="url(#pisces-light)"/>
+        <text x="102" y="279" text-anchor="middle" fill="#e9eefb" font-family="Georgia,serif" font-size="13" letter-spacing="4">PISCES</text>
       </g>
     </svg>
   </button>
-  <p class="intro-hint">轻触拆开</p>
+  <p class="intro-hint">轻触翻牌</p>
 </div>
 </div>
 <script>
@@ -193,7 +209,7 @@
   const giftModal = root.querySelector('.gift-modal');
   const giftPanels = Array.from(giftModal.querySelectorAll('[data-gift]'));
   const intro = root.querySelector('.intro');
-  const introGift = root.querySelector('.intro-gift');
+  const introCard = root.querySelector('.intro-card');
   let ornamentTap = -Infinity;
   let bearTapAt = -Infinity;
   let catTapAt = -Infinity;
@@ -2350,13 +2366,14 @@
       const p = Math.max(0, Math.min(1, (age - i * 10) / 480));
       if (p === 0 || p === 1) continue;
       const arc = Math.sin(p * Math.PI);
-      const px = mix(openingOrigin[0] * width, targetX, smooth(p)) + Math.cos(i * 2.4) * arc * 16;
-      const py = mix(openingOrigin[1] * height, targetY, smooth(p)) - arc * (12 + i * 2);
-      glow(i % 4 ? whiteGlow : angelTouchGlow, px, py, 3 + i % 3, arc * .68);
+      const [fromX, fromY] = openingOrigin[i % 2];
+      const px = mix(fromX * width, targetX, smooth(p)) + (i % 2 ? -1 : 1) * arc * (15 + i);
+      const py = mix(fromY * height, targetY, smooth(p)) - arc * (12 + i * 2);
+      glow(i % 2 ? pinkGlow : whiteGlow, px, py, 3 + i % 3, arc * .68);
     }
     ctx.restore();
   }
-  function unwrapIntro() {
+  function revealIntro() {
     if (unwrapped) return;
     unwrapped = true;
     ensureAudio();
@@ -2368,34 +2385,52 @@
       paint(elapsed);
       return;
     }
-    const box = introGift.getBoundingClientRect();
+    const box = introCard.getBoundingClientRect();
     const scene = canvas.getBoundingClientRect();
-    openingOrigin = [(box.left + box.width * .5 - scene.left) / scene.width,
-      (box.top + box.height * .48 - scene.top) / scene.height];
+    openingOrigin = [[.585, .3875], [.415, .6125]].map(([x, y]) =>
+      [(box.left + box.width * x - scene.left) / scene.width,
+       (box.top + box.height * y - scene.top) / scene.height]);
     openingAt = performance.now();
-    introGift.disabled = true;
+    introCard.disabled = true;
     intro.classList.add('opening');
     setPlaying(true);
   }
   intro.addEventListener('animationend', event => {
     if (event.target === intro && event.animationName === 'unwrapFade') intro.hidden = true;
   });
-  // The opening gift uses the same particle cloud as the silver gift at the tree foot.
-  const introBody = introGift.querySelector('.ib-body');
-  const introLid = introGift.querySelector('.ib-lid');
-  for (const point of giftSpecs[0].cloud) {
-    const bead = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    bead.setAttribute('cx', 100 + point.x * 120);
-    bead.setAttribute('cy', 167 + point.y * 94);
-    bead.setAttribute('r', point.size * (point.glint ? 1.45 : 1.1));
-    bead.setAttribute('fill', point.col);
-    bead.setAttribute('opacity', Math.min(1, point.bright));
-    (point.y < -.725 ? introLid : introBody).append(bead);
+  // Sample the fish contours into star-like points so they match the scene.
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const fishContours = [
+    'M63 172 C47 147 63 116 94 114 C106 113 114 118 120 125 C106 121 97 124 88 130 C74 140 71 158 63 172Z',
+    'M119 125 C127 111 136 106 147 109 C133 113 130 121 127 128 C136 126 144 130 150 138 C138 135 129 135 119 125Z',
+    'M65 165 C60 147 70 130 83 125 M72 143 C80 141 82 135 83 130 M89 126 Q97 119 106 121',
+    'M66 155 Q59 146 65 139 M126 123 Q134 114 141 113'
+  ];
+  for (const fish of introCard.querySelectorAll('.tarot-fish')) {
+    for (const [row, contour] of fishContours.entries()) {
+      const curve = document.createElementNS(svgNS, 'path');
+      curve.setAttribute('d', contour);
+      const length = curve.getTotalLength();
+      for (let at = 0, i = 0; at < length; at += 1.65, i++) {
+        const point = curve.getPointAtLength(at);
+        const bead = document.createElementNS(svgNS, 'circle');
+        bead.setAttribute('cx', point.x + Math.sin(i * 2.6) * .7);
+        bead.setAttribute('cy', point.y + Math.cos(i * 3.5) * .7);
+        bead.setAttribute('r', i % 7 === 0 ? 1.18 : .54 + .22 * Math.sin(i * 1.7) ** 2);
+        bead.setAttribute('opacity', (row < 2 ? .62 : .37) + .24 * Math.sin(i * 1.2) ** 2);
+        fish.append(bead);
+      }
+    }
+    const eye = document.createElementNS(svgNS, 'circle');
+    eye.setAttribute('cx', '62');
+    eye.setAttribute('cy', '155');
+    eye.setAttribute('r', '1.3');
+    fish.append(eye);
   }
-  introGift.onclick = unwrapIntro;
+  introCard.onclick = revealIntro;
   intro.addEventListener('click', event => {
     if (event.target === intro || event.target.classList.contains('intro-hint') || event.target.classList.contains('intro-to')) {
-      unwrapIntro();
+      revealIntro();
     }
   });
 
