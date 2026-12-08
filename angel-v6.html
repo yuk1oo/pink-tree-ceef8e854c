@@ -2785,9 +2785,14 @@
   toggle.onclick = () => setPlaying(!playing);
   replay.onclick = () => {
     closeGift();
-    unwrapped = true;
-    intro.hidden = true;
-    cancelAnimationFrame(ambientFrame);
+    setPlaying(false);
+    unwrapped = false;
+    intro.classList.remove('flipped', 'opening');
+    introCard.disabled = false;
+    introCard.setAttribute('aria-label', '轻触双鱼座塔罗牌，开启动画');
+    intro.querySelector('.intro-hint').textContent = '轻触开启';
+    intro.hidden = false;
+    flipReadyAt = Infinity;
     writeAt = -Infinity;
     dissolveAt = Infinity;
     cardParticles = [];
@@ -2830,7 +2835,8 @@
     fromWeights = forms[0];
     updateModeButtons();
     paint(elapsed);
-    setPlaying(true);
+    startIntroSky();
+    introCard.focus({preventScroll: true});
   };
   motion.addEventListener('change', event => {
     if (mode === 4) scheduleWishReturn();
@@ -2848,7 +2854,10 @@
   new ResizeObserver(resize).observe(canvas);
   resize();
   setPlaying(playing);
-  if (!motion.matches) {
+  startIntroSky();
+  function startIntroSky() {
+    cancelAnimationFrame(ambientFrame);
+    if (motion.matches) return;
     let lastSkyFrame = -Infinity;
     function animateIntroSky(now) {
       if (unwrapped || motion.matches) return;
