@@ -2198,9 +2198,11 @@
     if (previous !== null) {
       const delta = Math.min((now-previous)/1000,.1);
       elapsed += delta;
-      playedSeconds += delta;
+      if (giftModal.hidden) playedSeconds += delta;
     }
-    if (!messageShown && playedSeconds + 1e-9 >= AUTO_CONFESSION_DELAY) revealConfession();
+    if (giftModal.hidden && !messageShown && playedSeconds + 1e-9 >= AUTO_CONFESSION_DELAY) {
+      revealConfession();
+    }
     if (mode === 4 && elapsed >= wishReturnAt) selectMode(0);
     previous = now;
     paint(elapsed);
