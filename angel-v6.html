@@ -28,7 +28,7 @@
 #pink-christmas .intro.opening{animation:unwrapFade .74s ease-out both;pointer-events:none}
 #pink-christmas .intro[hidden]{display:none}
 #pink-christmas .scene:has(.intro:not([hidden])) .actions{visibility:hidden}
-#pink-christmas .intro.flipped .intro-hint{animation:none;opacity:0}
+#pink-christmas .intro.flipped .intro-hint{animation:none;opacity:.8}
 #pink-christmas .intro-to{position:relative;margin:0;font:13px/1 system-ui,sans-serif;letter-spacing:.55em;text-indent:.55em;color:#f3dbe8;opacity:.85}
 #pink-christmas .intro-card{position:relative;width:min(54vw,214px,38svh);aspect-ratio:2/3;min-height:0;padding:0;border:0;border-radius:12px;background:none;perspective:850px;filter:drop-shadow(0 0 22px rgba(162,192,244,.24))}
 #pink-christmas .intro-card:hover{background:none;filter:drop-shadow(0 0 28px rgba(202,186,244,.36))}
@@ -2684,13 +2684,12 @@
 
   // Opening gift box unwrap
   const FLIP_MS = 800;
-  const FACE_HOLD_MS = 1500;
   const INK_OVERLAP_MS = 190;
   const DUST_MS = 1520;
   let unwrapped = false;
   let writeAt = -Infinity;
   let dissolveAt = Infinity;
-  let dissolveTimer = 0;
+  let flipReadyAt = Infinity;
   let ambientFrame = 0;
   let cardParticles = [];
 
@@ -2749,42 +2748,38 @@
 
   function revealIntro() {
     if (unwrapped) return;
-    unwrapped = true;
-    cancelAnimationFrame(ambientFrame);
-    ensureAudio();
-    introCard.disabled = true;
-    intro.classList.add('flipped');
-    playChimeSequence([523.25, 659.25, 783.99, 1046.50, 1318.51], 0.085, 1.5, 0.2);
-    const reduced = motion.matches;
-    const faceTime = (reduced ? 0 : FLIP_MS) + FACE_HOLD_MS;
-    if (!reduced) {
-      writeAt = performance.now() + faceTime + INK_OVERLAP_MS;
-      setPlaying(true);
+    const now = performance.now();
+    if (!intro.classList.contains('flipped')) {
+      ensureAudio();
+      intro.classList.add('flipped');
+      flipReadyAt = now + (motion.matches ? 0 : FLIP_MS);
+      intro.querySelector('.intro-hint').textContent = '再轻触一次';
+      introCard.setAttribute('aria-label', '轻触牌面，开启星尘动画');
+      playChimeSequence([523.25, 659.25, 783.99, 1046.50, 1318.51], 0.085, 1.5, 0.2);
+      return;
     }
-    dissolveTimer = setTimeout(() => {
-      if (reduced || motion.matches) {
-        intro.hidden = true;
-        elapsed = stillFrame;
-        updateModeButtons();
-        paint(elapsed);
-        return;
-      }
-      cardParticles = makeCardParticles(introCard.getBoundingClientRect(), canvas.getBoundingClientRect());
-      dissolveAt = performance.now();
-      writeAt = dissolveAt + INK_OVERLAP_MS;
-      intro.classList.add('opening');
-    }, faceTime);
+    if (!motion.matches && now < flipReadyAt) return;
+    unwrapped = true;
+    introCard.disabled = true;
+    cancelAnimationFrame(ambientFrame);
+    if (motion.matches) {
+      intro.hidden = true;
+      elapsed = stillFrame;
+      updateModeButtons();
+      paint(elapsed);
+      return;
+    }
+    cardParticles = makeCardParticles(introCard.getBoundingClientRect(), canvas.getBoundingClientRect());
+    dissolveAt = performance.now();
+    writeAt = dissolveAt + INK_OVERLAP_MS;
+    intro.classList.add('opening');
+    setPlaying(true);
   }
 
   intro.addEventListener('animationend', event => {
     if (event.target === intro && event.animationName === 'unwrapFade') intro.hidden = true;
   });
   introCard.onclick = revealIntro;
-  intro.addEventListener('click', event => {
-    if (event.target === intro || event.target.classList.contains('intro-hint') || event.target.classList.contains('intro-to')) {
-      revealIntro();
-    }
-  });
 
   soundBtn.onclick = () => setSoundEnabled(!soundEnabled);
   toggle.onclick = () => setPlaying(!playing);
@@ -2792,7 +2787,6 @@
     closeGift();
     unwrapped = true;
     intro.hidden = true;
-    clearTimeout(dissolveTimer);
     cancelAnimationFrame(ambientFrame);
     writeAt = -Infinity;
     dissolveAt = Infinity;
@@ -2842,7 +2836,6 @@
     if (mode === 4) scheduleWishReturn();
     if (event.matches) {
       if (unwrapped) intro.hidden = true;
-      clearTimeout(dissolveTimer);
       writeAt = -Infinity;
       dissolveAt = Infinity;
       cardParticles = [];
