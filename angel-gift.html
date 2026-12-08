@@ -1812,7 +1812,8 @@
       const dot = .45 + b * 1.35;
       ctx.fillRect(x*width, ((y+t*.006)%1)*height,dot,dot);
     }
-    const backgroundWeight = treeWeight + messageWeight;
+    // Background elements stay visible across all foreground shapes.
+    const backgroundWeight = 1;
     drawCode(t, narrow, (.17 + backgroundWeight * .83) * smooth((orbit - .42) / .58));
     const roundStrength = backgroundWeight * (Number.isFinite(heartFireworksAt) ? smooth((heartFireworksAt - t) / .7) : 1);
     if (roundStrength > .01) drawFireworks(t, narrow, (sprite, x, y, radius, alpha) =>
