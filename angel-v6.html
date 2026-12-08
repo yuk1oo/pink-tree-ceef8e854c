@@ -32,6 +32,12 @@
 #pink-christmas .intro-to{position:relative;margin:0;font:13px/1 system-ui,sans-serif;letter-spacing:.55em;text-indent:.55em;color:#f3dbe8;opacity:.85}
 #pink-christmas .intro-card{position:relative;width:min(54vw,214px,38svh);aspect-ratio:2/3;min-height:0;padding:0;border:0;border-radius:12px;background:none;perspective:850px;filter:drop-shadow(0 0 22px rgba(162,192,244,.24))}
 #pink-christmas .intro-card:hover{background:none;filter:drop-shadow(0 0 28px rgba(202,186,244,.36))}
+#pink-christmas .intro-card{animation:tarotFloat 5.2s ease-in-out infinite}
+#pink-christmas .intro.opening .intro-card{animation-play-state:paused}
+@keyframes tarotFloat{
+  0%,100%{transform:translateY(0);filter:drop-shadow(0 0 16px rgba(166,186,228,.18))}
+  50%{transform:translateY(-7px);filter:drop-shadow(0 0 29px rgba(224,181,220,.32))}
+}
 #pink-christmas .tarot-turn{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,.75,.24,1)}
 #pink-christmas .intro.flipped .tarot-turn{transform:rotateY(180deg)}
 #pink-christmas .tarot-face{display:block;position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
