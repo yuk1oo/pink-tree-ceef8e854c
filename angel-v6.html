@@ -63,17 +63,9 @@
 #pink-christmas .gift-modal.show .gift-panel{transform:none}
 #pink-christmas .gift-close{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(120,60,90,.08);color:inherit;font:20px/1 system-ui,sans-serif}
 #pink-christmas .gift-close:hover{background:rgba(120,60,90,.16)}
-#pink-christmas .letter{width:min(430px,88vw);max-height:84svh;overflow:auto;padding:46px 34px 28px;border-radius:8px;color:#5b3b4b;background:#fffaf4;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(232,170,200,.45),inset 0 0 0 7px #fffaf4,inset 0 0 0 8px rgba(232,170,200,.35)}
-#pink-christmas .letter-seal{position:absolute;left:50%;top:12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;background:radial-gradient(circle at 35% 30%,#ffb3d4,#d9558f 70%);box-shadow:0 2px 6px rgba(160,40,90,.4)}
-#pink-christmas .letter h2{margin:4px 0 10px;text-align:center;font:400 26px/1.3 "Kaiti SC","STKaiti","KaiTi","楷体",serif;letter-spacing:.2em}
-#pink-christmas .letter-body{font:17px/32px "Kaiti SC","STKaiti","KaiTi","楷体",serif;background:repeating-linear-gradient(transparent 0 31px,rgba(214,150,182,.3) 31px 32px)}
-#pink-christmas .letter-body p{margin:0;text-indent:2em}
-#pink-christmas .letter-body p:first-child{text-indent:0}
-#pink-christmas .letter-placeholder{color:#b597a6}
-#pink-christmas .letter-sign{margin:18px 0 0;text-align:right;font:17px/1.7 "Kaiti SC","STKaiti","KaiTi","楷体",serif}
-#pink-christmas .letter-sign span{font-size:13px;color:#a8899a;letter-spacing:.1em}
 #pink-christmas .coupon{width:min(460px,92vw)}
 #pink-christmas .coupon-card{position:relative;display:flex;border-radius:14px;color:var(--ink);background:linear-gradient(135deg,var(--paper1),var(--paper2));box-shadow:0 24px 70px rgba(0,0,0,.5);-webkit-mask:radial-gradient(circle 11px at 72% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 72% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 72% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 72% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+#pink-christmas .coupon.skin{--ink:#51386c;--paper1:#fcf8ff;--paper2:#eadcfb;--stub:#e3cef7;--line:rgba(135,91,177,.42)}
 #pink-christmas .coupon.tea{--ink:#7a3557;--paper1:#fff7fb;--paper2:#ffdcec;--stub:#ffd0e5;--line:rgba(196,96,142,.45)}
 #pink-christmas .coupon.snack{--ink:#6e4a1f;--paper1:#fffbf2;--paper2:#fbe5bd;--stub:#f5d69e;--line:rgba(170,120,50,.45)}
 #pink-christmas .coupon-main{position:relative;flex:0 0 72%;display:flex;align-items:center;gap:14px;padding:26px 14px 26px 22px;border-right:2px dashed var(--line)}
@@ -109,7 +101,7 @@
 <button class="angel-egg" type="button" aria-label="天使挂饰，单击换色，双击彩色" hidden></button>
 <button class="bear-egg" type="button" aria-label="轻触小熊" hidden></button>
 <button class="cat-egg" type="button" aria-label="轻触白猫" hidden></button>
-<button class="gift-egg" type="button" aria-label="礼物盒：一封手写信" hidden></button>
+<button class="gift-egg" type="button" aria-label="礼物盒：皮肤兑换券" hidden></button>
 <button class="gift-egg" type="button" aria-label="礼物盒：奶茶兑换券" hidden></button>
 <button class="gift-egg" type="button" aria-label="礼物盒：零食兑换券" hidden></button>
 <div class="greeting"><strong>Merry Christmas</strong><small>郡郡 · 圣诞快乐 · 2026</small></div>
@@ -122,16 +114,21 @@
 <div class="playback"><button class="btn" type="button" data-toggle>暂停</button><button class="btn" type="button" data-replay>重播</button><button class="btn" type="button" data-sound aria-pressed="true" aria-label="切换八音盒音效">♪ 音效</button></div></div>
 
 <div class="gift-modal" role="dialog" aria-modal="true" aria-label="圣诞礼物" hidden>
-  <article class="gift-panel letter" data-gift="0" hidden>
-    <button class="gift-close" type="button" aria-label="关闭">×</button>
-    <div class="letter-seal" aria-hidden="true">♥</div>
-    <h2>给郡郡</h2>
-    <div class="letter-body">
-      <!-- ✉ 手写信：把内容写在这里，每一段放进一个 <p>…</p> 里 -->
-      <p>亲爱的郡郡：</p>
-      <p class="letter-placeholder">（这里是写给你的信，内容马上就到～）</p>
+  <article class="gift-panel coupon skin" data-gift="0" hidden>
+    <div class="coupon-card">
+      <button class="gift-close" type="button" aria-label="关闭">×</button>
+      <div class="coupon-main">
+        <svg class="coupon-icon" viewBox="0 0 64 80" aria-hidden="true"><path d="M20 20 8 31l9 13 6-5v24h18V39l6 5 9-13-12-11-6 5H26z" fill="#e9d6fb" stroke="#8363aa" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 36q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zM51 10q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5z" fill="#9872c2"/></svg>
+        <div>
+          <p class="coupon-en">SKIN COUPON</p>
+          <h2>皮肤兑换券</h2>
+          <p class="coupon-desc">凭此券可兑换游戏皮肤一款<br>喜欢哪款，你来挑</p>
+        </div>
+        <span class="coupon-stamp">圣诞限定</span>
+      </div>
+      <div class="coupon-stub"><span>No.</span><strong>1225·03</strong><span>永久有效</span></div>
     </div>
-    <p class="letter-sign">圣诞快乐<br><span>2026.12.25</span></p>
+    <p class="coupon-note">截图发给我即可兑换 ♡</p>
   </article>
   <article class="gift-panel coupon tea" data-gift="1" hidden>
     <div class="coupon-card">
